@@ -1,0 +1,187 @@
+<div class="content">
+    <section class="currency">
+        <header>
+            <div class="header-name">{{localize labels.currencies}}</div>
+        </header>
+        <ol class="currency-content">
+            {{#each currencies as |currency|}}
+            <li class="currency-item" data-denom="{{ currency.class }}">
+                <label class="denomination {{ currency.class }}">{{ currency.label }}</label>
+                <div class="item currency">
+                    <button
+                        type="button"
+                        data-action="adjustCurrency"
+                        data-take="true"
+                        data-tooltip="{{localize labels.takeCurrency}}"
+                        aria-label="{{localize labels.takeCurrency}}"
+                    >
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <input
+                        type="number"
+                        class="current"
+                        value="{{ currency.value }}"
+                        disabled
+                        aria-label="{{ currency.label }}"
+                    />
+                    <button
+                        type="button"
+                        data-action="adjustCurrency"
+                        data-take="false"
+                        data-tooltip="{{localize labels.stowCurrency}}"
+                        aria-label="{{localize labels.stowCurrency}}"
+                    >
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </li>
+            {{/each}}
+        </ol>
+    </section>
+
+    <div class="storages">
+        <header class="{{#if collapsed.target}}collapsed{{/if}}" data-action="collapse" data-section="target">
+            <div class="header-name">{{localize labels.stowed}}: {{ targetName }}</div>
+            {{#if showCapacity}}
+            <div class="header-encumbrance">({{ targetValue }} / {{ targetMax }})</div>
+            {{/if}}
+        </header>
+        <div class="storage">
+            {{#each stowed as |row|}}
+            <div class="item">
+                <div class="item-details" data-uuid="{{ row.item.uuid }}">
+                    <img src="{{ row.item.img }}" alt="" />
+                    <button
+                        type="button"
+                        class="item-name"
+                        data-action="openItem"
+                        data-tooltip="{{localize labels.openItem}}"
+                    >
+                        {{ row.item.name
+                        }}{{#if
+                        row.showQty}}
+                        ({{ row.quantity }}){{/if}}
+                    </button>
+                </div>
+                <div class="functions">
+                    {{#if row.showQty}}
+                    <div class="quantities">
+                        <button
+                            type="button"
+                            data-action="stepQuantity"
+                            data-step="less"
+                            data-tooltip="{{localize labels.less}}"
+                            aria-label="{{localize labels.less}}"
+                        >
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <input
+                            type="number"
+                            class="current"
+                            value="{{ row.quantity }}"
+                            data-max="{{ row.quantity }}"
+                            disabled
+                            aria-label="{{ row.item.name }}"
+                        />
+                        <button
+                            type="button"
+                            data-action="stepQuantity"
+                            data-step="more"
+                            data-tooltip="{{localize labels.more}}"
+                            aria-label="{{localize labels.more}}"
+                        >
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    {{/if}}
+                    <button
+                        type="button"
+                        data-action="transferItem"
+                        data-direction="retrieve"
+                        data-tooltip="{{localize labels.retrieve}}"
+                        aria-label="{{localize labels.retrieve}}"
+                    >
+                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{#unless hideOwnInventory}}
+        <header class="{{#if collapsed.source}}collapsed{{/if}}" data-action="collapse" data-section="source">
+            <div class="header-name">{{localize labels.inventory}}: {{ sourceName }}</div>
+            {{#if sourceMax}}
+            <div class="header-encumbrance">({{ sourceValue }} / {{ sourceMax }})</div>
+            {{/if}}
+        </header>
+        <div class="storage">
+            {{#each items as |row|}}
+            <div class="item">
+                <div class="item-details" data-uuid="{{ row.item.uuid }}">
+                    <img src="{{ row.item.img }}" alt="" />
+                    <button
+                        type="button"
+                        class="item-name"
+                        data-action="openItem"
+                        data-tooltip="{{localize labels.openItem}}"
+                    >
+                        {{ row.item.name
+                        }}{{#if
+                        row.showQty}}
+                        ({{ row.quantity }}){{/if}}
+                    </button>
+                </div>
+                <div class="functions">
+                    {{#if row.showQty}}
+                    <div class="quantities">
+                        <button
+                            type="button"
+                            data-action="stepQuantity"
+                            data-step="less"
+                            data-tooltip="{{localize labels.less}}"
+                            aria-label="{{localize labels.less}}"
+                        >
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <input
+                            type="number"
+                            class="current"
+                            value="{{ row.quantity }}"
+                            data-max="{{ row.quantity }}"
+                            disabled
+                            aria-label="{{ row.item.name }}"
+                        />
+                        <button
+                            type="button"
+                            data-action="stepQuantity"
+                            data-step="more"
+                            data-tooltip="{{localize labels.more}}"
+                            aria-label="{{localize labels.more}}"
+                        >
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    {{/if}}
+                    <button
+                        type="button"
+                        data-action="transferItem"
+                        data-direction="stow"
+                        data-tooltip="{{localize labels.stow}}"
+                        aria-label="{{localize labels.stow}}"
+                    >
+                        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{/unless}}
+    </div>
+
+    <footer class="button-section">
+        <button type="button" data-action="closeManager">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            {{localize labels.close}}
+        </button>
+    </footer>
+</div>

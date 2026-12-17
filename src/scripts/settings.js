@@ -1,42 +1,129 @@
-import CONSTANTS from "./constants/constants.js";
-import SETTINGS from "./constants/settings.js";
+/**
+ * Manage client diagnostics and configuration.
+ * @module
+ */
 
-export const registerSettings = function () {
-    game.settings.register(CONSTANTS.MODULE_ID, "enableForNpc", {
-        name: `${CONSTANTS.MODULE_ID}.setting.enableForNpc.name`,
-        hint: `${CONSTANTS.MODULE_ID}.setting.enableForNpc.hint`,
-        scope: "client",
-        config: true,
-        default: false,
-        type: Boolean,
+import { MODULE_ID, translationKey } from "./constants.js";
+import { registerResetMenu } from "./settings-reset.js";
+import { configureLogging } from "./logger.js";
+
+/** Module-scoped settings keys for diagnostics and sheet integration. */
+export const SETTING_KEYS = Object.freeze({
+  debug: "debug",
+  enableForNpc: "enableForNpc",
+  enableForVehicle: "enableForVehicle",
+  enableEvenForGM: "enableEvenForGM",
+});
+
+/** Sheet integration preferences registered as client settings. */
+const INTEGRATION_SETTINGS = Object.freeze([
+  { key: SETTING_KEYS.enableForNpc, label: "Settings.EnableForNpc" },
+  { key: SETTING_KEYS.enableForVehicle, label: "Settings.EnableForVehicle" },
+  { key: SETTING_KEYS.enableEvenForGM, label: "Settings.EnableEvenForGM" },
+]);
+
+/**
+ * Read the issue tracker from the installed module's manifest.
+ * @returns {string | null}
+ */
+export function getIssueTrackerUrl() {
+  const url = URL.parse(game.modules.get(MODULE_ID)?.bugs ?? "");
+  return url?.protocol === "https:" || url?.protocol === "http:" ? url.href : null;
+}
+
+/**
+ * Add a read-only link beside this module's registered settings.
+ * @param {unknown} _app
+ * @param {HTMLElement} element
+ * @returns {void}
+ */
+function addIssueTrackerLink(_app, element) {
+  const settings =
+    element.querySelector(`[name="${MODULE_ID}.${SETTING_KEYS.debug}"]`)?.closest(".form-group")?.parentElement ??
+    element.querySelector(`.tab[data-tab="${MODULE_ID}"]`);
+  if (!settings || settings.querySelector(`[id="${MODULE_ID}-issue-tracker"]`)) return;
+
+  const href = getIssueTrackerUrl();
+  if (!href) return;
+
+  const link = document.createElement("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = game.i18n.localize(translationKey("Settings.ReportIssue"));
+
+  const row = document.createElement("div");
+  row.id = `${MODULE_ID}-issue-tracker`;
+  row.className = "form-group";
+  row.append(link);
+  settings.append(row);
+}
+
+/**
+ * Register the client debug setting and the issue tracker link.
+ * @returns {void}
+ */
+export function registerSettings() {
+  game.settings.register(MODULE_ID, SETTING_KEYS.debug, {
+    name: translationKey("Settings.Debug.Name"),
+    hint: translationKey("Settings.Debug.Hint"),
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+    /**
+     * Update the client logger after a settings change.
+     * @param {boolean} debug
+     * @returns {void}
+     */
+    onChange: (debug) => configureLogging({ debug }),
+  });
+  for (const { key, label } of INTEGRATION_SETTINGS) {
+    game.settings.register(MODULE_ID, key, {
+      name: translationKey(`${label}.Name`),
+      hint: translationKey(`${label}.Hint`),
+      scope: "client",
+      config: true,
+      type: Boolean,
+      default: false,
     });
+  }
+  registerResetMenu();
+  Hooks.on("renderSettingsConfig", addIssueTrackerLink);
+}
 
-    game.settings.register(CONSTANTS.MODULE_ID, "enableForVehicle", {
-        name: `${CONSTANTS.MODULE_ID}.setting.enableForVehicle.name`,
-        hint: `${CONSTANTS.MODULE_ID}.setting.enableForVehicle.hint`,
-        scope: "client",
-        config: true,
-        default: false,
-        type: Boolean,
-    });
+/**
+ * Apply the saved logging preference during setup.
+ * @returns {void}
+ */
+export function initializeSettings() {
+  // Stored settings become readable during setup, after registration in init.
+  configureLogging({ debug: game.settings.get(MODULE_ID, SETTING_KEYS.debug) });
+}
 
-    game.settings.register(CONSTANTS.MODULE_ID, "enableEvenForGM", {
-        name: `${CONSTANTS.MODULE_ID}.setting.enableEvenForGM.name`,
-        hint: `${CONSTANTS.MODULE_ID}.setting.enableEvenForGM.hint`,
-        scope: "client",
-        config: true,
-        default: false,
-        type: Boolean,
-    });
+/**
+ * Read this client's debug setting.
+ * @returns {boolean}
+ */
+export function getDebugEnabled() {
+  return game.settings.get(MODULE_ID, SETTING_KEYS.debug);
+}
 
-    // ========================================================================
+/**
+ * Read one of this client's boolean settings.
+ * @param {string} key
+ * @returns {boolean}
+ */
+export function getSetting(key) {
+  return Boolean(game.settings.get(MODULE_ID, key));
+}
 
-    game.settings.register(CONSTANTS.MODULE_ID, SETTINGS.debug, {
-        name: `${CONSTANTS.MODULE_ID}.setting.debug.name`,
-        hint: `${CONSTANTS.MODULE_ID}.setting.debug.hint`,
-        scope: "client",
-        config: true,
-        default: false,
-        type: Boolean,
-    });
-};
+/**
+ * Persist the client's debug preference.
+ * @param {boolean} enabled
+ * @returns {Promise<boolean>}
+ */
+export async function setDebugEnabled(enabled) {
+  if (typeof enabled !== "boolean") throw new TypeError("The debug setting must be a boolean.");
+  return game.settings.set(MODULE_ID, SETTING_KEYS.debug, enabled);
+}

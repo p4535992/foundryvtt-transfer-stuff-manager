@@ -1,0 +1,73 @@
+{
+  "__MODULE_ID__": {
+    "Settings": {
+      "ReportIssue": "Report an issue",
+      "Debug": {
+        "Name": "Enable debug logging",
+        "Hint": "Write additional module messages to this browser's console. Foundry's global hook debugging is unchanged."
+      },
+      "EnableForNpc": {
+        "Name": "Enable item transfer on NPC sheets",
+        "Hint": "Replace item drops between different actors with the transfer manager on NPC sheets."
+      },
+      "EnableForVehicle": {
+        "Name": "Enable item transfer on vehicle sheets",
+        "Hint": "Replace item drops between different actors with the transfer manager on vehicle sheets."
+      },
+      "EnableEvenForGM": {
+        "Name": "Enable item transfer for the GM",
+        "Hint": "Give the GM the same drag-and-drop transfer behaviour as players."
+      },
+      "Reset": {
+        "Name": "Restore defaults",
+        "Label": "Reset settings to default",
+        "Confirm": "Reset settings",
+        "Cancel": "Cancel",
+        "Prompt": "Restore this module’s visible settings to their defaults? World settings affect everyone. Personal settings apply to your user or browser. Save other pending edits before continuing."
+      }
+    },
+    "Application": {
+      "Title": "Module settings",
+      "Description": "Manage this module's diagnostics for your current client.",
+      "DebugLabel": "Debug logging",
+      "Enabled": "Enabled",
+      "Disabled": "Disabled",
+      "EnableDebug": "Enable debug logging",
+      "DisableDebug": "Disable debug logging",
+      "Note": "Saved for this client."
+    },
+    "Warnings": {
+      "LibWrapperFallback": "This module is using its basic libWrapper fallback. Enable the libWrapper module to improve compatibility with other modules."
+    },
+    "Errors": {
+      "Operation": "{operation} failed. See the browser console for details."
+    },
+    "Manager": {
+      "Title": "{actor}'s {targetActorName}",
+      "Currencies": "Currencies",
+      "Close": "Close",
+      "Inventory": "The source actor",
+      "Stowed": "The target actor",
+      "AdjustCurrency": "Adjust Currency",
+      "AdjustCurrencyContentAmounts": "You have {actor} {denom}, and the actor has {targetActorName} {denom}.",
+      "AdjustCurrencyTake": "Amount to take",
+      "AdjustCurrencyStow": "Amount to stow",
+      "AdjustCurrencyLabelTake": "Retrieve Currency",
+      "AdjustCurrencyLabelStow": "Stow Currency",
+      "NotOwner": "You do not have sufficient ownership over the container actor.",
+      "CannotUseSelf": "You cannot use yourself as a target actor.",
+      "UuidActorNotFound": "A uuid was found in {item}, but the corresponding actor was not.",
+      "PlaceUuidHere": "Place the uuid of an actor here",
+      "ContainerActor": "Container actor",
+      "NoAnchor": "The container actor field could not be added to this item sheet.",
+      "CannotHoldItem": "The receiving actor cannot hold this item type.",
+      "Capacity": "Capacity",
+      "OpenItem": "Open the item sheet",
+      "Retrieve": "Retrieve the item",
+      "Stow": "Stow the item",
+      "DeleteItem": "Delete the item",
+      "DecreaseQuantity": "Decrease the quantity",
+      "IncreaseQuantity": "Increase the quantity"
+    }
+  }
+}
