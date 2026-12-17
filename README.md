@@ -1,7 +1,59 @@
 # Transfer Stuff
 
+# The project has been moved here: [Item Piles QoL](https://github.com/p4535992/foundryvtt-item-piles-qol)
 # There are so many alternatives available for this module—including some very advanced ones—that I prefer to create a multi-system solution dedicated to item piles, which is actually missing.
-# The project has been moved here for D&D 5e players: [Item Piles QoL](https://github.com/p4535992/foundryvtt-item-piles-qol)
+
+A list of modules to handle **moving** items between sheets you own and **trading with confirmation** between players.
+
+## Free Options
+
+* **Gift Item** *(Free — D&D 5e)*
+
+  * Direct transfer of items and currency via right-click (*Give to…*), dedicated button, or drag & drop onto a token.
+
+  * Handles consumable stacks, containers, and leaves weapons/armor unequipped.
+
+  * Supports a recipient-side confirmation/acceptance prompt (can be disabled in settings).
+
+  * Link: [Gift Item on Foundry VTT](https://foundryvtt.com/packages/gift-item)
+
+* **Item Piles** *(Free — System-agnostic)*
+
+  * Allows both moving items between actors you own and **real-time player trading** with a negotiation and confirmation window (*Accept / Decline*).
+
+  * Supports D&D 5e, PF2e, and many other systems.
+
+  * Link: [Item Piles on Foundry VTT](https://foundryvtt.com/packages/item-piles) · [GitHub](https://github.com/fantasycalendar/FoundryVTT-ItemPiles)
+
+* **Droplet** *(Free — Lightweight)*
+
+  * A drag & drop focused module that turns dropping items onto sheets into a true transfer (*move*).
+
+  * Lets you configure player transfer rules and prompt for the quantity to move.
+
+  * Link: [Droplet on Foundry VTT](https://foundryvtt.com/packages/droplet)
+
+* **Give Items Between Players** *(Free — D&D 5e v4+ / Foundry v13)*
+
+  * Adds a trade/give icon next to items and currency on ApplicationV2 sheets to send them while selecting the quantity.
+
+## Premium Options
+
+* **Traffick: Trade & Barter Overhaul** *(Premium — Bakshi's Bazaar, D&D 5e)*
+
+  * Includes *Inventory Drag Tools* to perform direct **moves** (instead of *copies*) between your sheets and automatically merge stacks.
+
+  * Offers a complete **trading system (Trade)** with bilateral proposals and acceptance for other players.
+
+  * Link: [Traffick on Foundry VTT](https://foundryvtt.com/packages/traffick)
+
+* **FileSmith** *(Premium — Bakshi's Bazaar, D&D 5e / Tidy 5e / PF2e)*
+
+  * Designed for organizing inventories across **sheets you own**: multi-select, drag & drop with a **Move / Copy** choice, and quantity selection per stack (including inside containers).
+
+  * Does not include a player-to-player trading system with acceptance prompts.
+
+  * Link: [Bakshi's Bazaar Creator Page](https://foundryvtt.com/creators/bakshis-bazaar/)
 
 ![Latest Release Download Count](https://img.shields.io/github/downloads/p4535992/foundryvtt-transfer-stuff/latest/module.zip?color=2b82fc&label=DOWNLOADS&style=for-the-badge)
 [![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Ffoundryvtt-transfer-stuff&colorB=006400&style=for-the-badge)](https://forge-vtt.com/bazaar#package=foundryvtt-transfer-stuff)
